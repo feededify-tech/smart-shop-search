@@ -6,7 +6,7 @@ A smart search for online stores. It understands typos, the wrong keyboard layou
 
 ![The buyer types, the store shows the right products](docs/images/demo.gif)
 
-<p align="center"><b><a href="#set-it-up-with-one-prompt">Set it up with one prompt ↓</a></b></p>
+<p align="center"><b><a href="#set-it-up-with-one-prompt">Set it up free with one prompt ↓</a></b> &nbsp;·&nbsp; <a href="#run-it-on-your-own-server">Run it on your own server ↓</a></p>
 
 ## The same store, the same words
 
@@ -36,7 +36,29 @@ Or anything in your own words, in Ukrainian or Russian, even with mistakes.
 - **Your design stays.** Results open under your own search field, in your colours.
 - **A safety net.** If the smart search fails, your old search comes back by itself.
 
+## What to choose: the FeedEdify server or your own
+
+The search needs a server that answers the buyers. There are two ways, and the search itself is the same in both.
+
+| | FeedEdify server | Your own server |
+|---|---|---|
+| **Price** | Nothing | A server for $5 to $15 a month, plus the AI |
+| **Who sets it up** | Your AI agent and we | Your developer |
+| **Who watches it** | We | You |
+| **How many products** | Up to 10,000 in a project | As many as your server and budget take |
+| **Price updates** | Once a day, every hour with a paid plan | As often as you like, from 5 minutes |
+| **Where the data is** | At FeedEdify | With you, but the AI gets the titles, photos and queries through OpenRouter |
+| **Changes in the code** | No, only the look of the panel and the words | Any |
+
+**Choose FeedEdify** if you want a search that simply works. For most stores it is the better choice: no server, no developer and no AI bills.
+
+**Choose your own server** if you have more than 10,000 products, the data must stay with you, or you want to change the search itself, and you have a developer to look after it.
+
+You can start with FeedEdify and move to your own server later: the code is open.
+
 ## Set it up with one prompt
+
+This is the way with the FeedEdify server.
 
 You need an AI agent, such as Claude Code. Put in the address of your store, copy the text and send it to the agent.
 
@@ -67,20 +89,36 @@ I am not a developer: do everything you can yourself and explain the rest in sim
 
 Buyers see nothing new before your "yes". To switch it off, just tell the agent.
 
+## Run it on your own server
+
+This way is for those who have a developer. You need:
+
+- a server with Docker, about 4 GB of memory, and a domain with https;
+- an [OpenRouter](https://openrouter.ai) key with money on the account: the AI works through it;
+- a product feed in the Google or Meta format.
+
+| What you pay for | About |
+|---|---|
+| Server | $5 to $15 a month |
+| AI for every 1,000 products, once | up to $0.10 |
+| AI for every 1,000 queries of buyers | $0.03 to $0.10 |
+
+For example, a store with 5,000 products and 30,000 queries a month pays for the AI up to $0.50 once and about $1 to $3 a month, plus the server. These are our measurements of December 2026; the providers' prices change.
+
+**[Guide for the developer](docs/own-server.md)**: a try on your computer, installation, settings. See also [how it works](docs/how-it-works.md).
+
 ## Questions
 
-**Is it really free?** Yes. [FeedEdify](https://feededify.com) pays for the server and the AI. The one limit is 10,000 products in all stores of a project together.
+**Is it really free?** On the FeedEdify server, yes: [FeedEdify](https://feededify.com) pays for the server and the AI. The one limit is 10,000 products in all stores of a project together. On your own server only the code is free.
 
 **Which stores does it suit?** Stores in Ukrainian, with buyers who type in Ukrainian or Russian. The store needs a product feed, the same file you give to Google or Meta for ads.
 
-**How fresh are the prices?** They are updated once a day, or every hour with a paid FeedEdify plan.
+**How fresh are the prices?** On the FeedEdify server they are updated once a day, or every hour with a paid FeedEdify plan.
 
 **Is it always right?** No. AI picks the products and sometimes makes a mistake. [How we measured it](docs/examples.en.md)
 
 **Do you keep what buyers type?** No. The words are sent to an AI provider to get the answer and are not stored.
 
----
+## License
 
-### For developers
-
-The code is open under the [MIT license](LICENSE). You can [run it on your own server](docs/own-server.md): then the server and the AI are at your cost. See also [how it works](docs/how-it-works.md).
+[MIT](LICENSE): use the code, change it and sell it for free.
