@@ -1,72 +1,74 @@
-# Your buyers type it wrong. Your store finds it anyway.
+**Українською** · [English](README.en.md)
 
-A smart search for online stores. It understands typos, the wrong keyboard layout and plain words, and it looks at the product photos too. **Free. Your AI agent prepares everything, we switch it on.**
+# Покупець пише з помилками. Магазин усе одно знаходить.
 
-![The buyer types, the store shows the right products](docs/images/demo.gif)
+Розумний пошук для інтернет-магазину. Він розуміє помилки, неправильну розкладку клавіатури та звичайні слова, а ще бачить, що зображено на фото товару. **Безкоштовно. Ваш ШІ-агент усе підготує, а ми ввімкнемо.**
 
-<p align="center"><b><a href="#set-it-up-with-one-prompt">Set it up with one prompt ↓</a></b></p>
+![Покупець пише, магазин показує потрібні товари](docs/images/demo.gif)
 
-## The same store, the same words
+<p align="center"><b><a href="#підключіть-одним-промптом">Підключити одним промптом ↓</a></b></p>
 
-![Three searches in a real store: the usual search and the smart one](docs/images/before-after.png)
+## Той самий магазин, ті самі слова
 
-Real answers of a real store, 29 December 2026. [More examples](docs/examples.md)
+![Три запити у справжньому магазині: звичайний пошук і розумний](docs/images/before-after.uk.png)
 
-## What your store gets
+Справжні відповіді справжнього магазину, 29 грудня 2026 року. [Більше прикладів](docs/examples.md)
 
-- **Fewer empty results.** A typo no longer means "nothing found".
-- **Products found by their photo**, even when the title says nothing.
-- **"Under 60 UAH", "up to 8 cm"** work as plain words.
-- **Your design stays.** Results open under your own search field, in your colours.
-- **A safety net.** If the smart search fails, your old search comes back by itself.
+## Що отримує ваш магазин
 
-## Set it up with one prompt
+- **Менше порожніх результатів.** Помилка в слові більше не означає «нічого не знайдено».
+- **Товар знаходиться за фото**, навіть коли назва нічого не пояснює.
+- **«Дешевше 60 грн», «до 8 см»** можна писати звичайними словами.
+- **Ваш дизайн лишається.** Результати відкриваються під вашим полем пошуку, у ваших кольорах.
+- **Підстраховка.** Якщо розумний пошук дасть збій, звичайний повернеться сам.
 
-You need an AI agent, such as Claude Code. Put in the address of your store, copy the text and send it to the agent.
+## Підключіть одним промптом
+
+Потрібен ШІ-агент, наприклад Claude Code. Впишіть адресу свого магазину, скопіюйте текст і надішліть агенту.
 
 ```text
-Set up the free FeedEdify smart search in my online store.
-My store: https://MY-STORE.com
+Підключи безкоштовний розумний пошук FeedEdify до мого інтернет-магазину.
+Мій магазин: https://MY-STORE.com
 
-I am not a developer: do everything you can yourself and explain the rest in simple words.
+Я не розробник: зроби сам усе, що можеш, а решту поясни простими словами.
 
-- Work through the FeedEdify MCP server, https://mcp.feededify.com/mcp. If you do not have
-  it, connect it or show me how. I sign in in the browser; never ask for my password here.
-- Use my FeedEdify project for this store or create one. Find my product feed (Google or
-  Meta format) and add it as a catalog. If you cannot find it, tell me where to get it.
-  Do not change or delete anything that is already there, and do not buy a plan.
-- When the catalog has loaded, look at my products and my store. Write one phrase about what
-  I sell and up to 20 groups of words that my buyers use for the same thing.
-- Write an email for me to send to info@feededify.com with the subject "Smart search": the
-  address of my store, the names and ids of the project and the catalog, the phrase and the
-  words. Show it to me; I will send it myself.
-- FeedEdify will answer with one line for my store. Then help me add it to every page, or
-  tell me exactly where to paste it.
+- Працюй через MCP-сервер FeedEdify: https://mcp.feededify.com/mcp. Якщо його не
+  підключено, підключи або покажи мені, як це зробити. Я увійду в браузері; ніколи
+  не проси мій пароль у чаті.
+- Візьми мій проєкт FeedEdify для цього магазину або створи новий. Знайди фід товарів
+  (формат Google або Meta) і додай його як каталог. Якщо не знайдеш, поясни, де його
+  взяти. Не змінюй і не видаляй того, що вже є, і не купуй тариф.
+- Коли каталог завантажиться, переглянь мої товари й магазин. Напиши одну фразу про те,
+  що я продаю, і до 20 груп слів, якими мої покупці називають те саме.
+- Підготуй лист на info@feededify.com з темою "Smart search": адреса магазину, назви та
+  id проєкту й каталогу, фраза і слова. Покажи його мені, але не надсилай: це зроблю я.
+- FeedEdify відповість одним рядком для мого магазину. Тоді допоможи додати його на всі
+  сторінки або поясни, куди саме його вставити.
 ```
 
-**What is left for you:**
+**Що лишиться вам:**
 
-1. Sign in to FeedEdify when the agent asks.
-2. Send the email that the agent wrote. We build the search and fit it to the look of your store.
-3. Paste the one line from our answer into your store, if the agent has no access to it.
-4. Try the search by a private link and say "yes".
+1. Увійти у FeedEdify, коли агент попросить.
+2. Надіслати лист, який підготував агент. Ми зберемо пошук і підженемо його під вигляд вашого магазину.
+3. Вставити у магазин один рядок із нашої відповіді, якщо агент не має доступу до сайту.
+4. Спробувати пошук за приватним посиланням і сказати «так».
 
-Buyers see nothing new before your "yes". To switch it off, just write to us.
+До вашого «так» покупці не бачать нічого нового. Щоб вимкнути пошук, просто напишіть нам.
 
-## Questions
+## Запитання
 
-**Is it really free?** Yes. [FeedEdify](https://feededify.com) pays for the server and the AI. The one limit is 10,000 products in all stores of a project together.
+**Це справді безкоштовно?** Так. За сервер і ШІ платить [FeedEdify](https://feededify.com). Обмеження одне: 10 000 товарів у всіх магазинах проєкту разом.
 
-**Which stores does it suit?** Stores in Ukrainian, with buyers who type in Ukrainian or Russian. The store needs a product feed, the same file you give to Google or Meta for ads.
+**Яким магазинам підходить?** Україномовним, де покупці пишуть українською або російською. Потрібен фід товарів: той самий файл, який ви даєте Google чи Meta для реклами.
 
-**How fresh are the prices?** They are updated once a day, or every hour with a paid FeedEdify plan.
+**Чи актуальні ціни?** Вони оновлюються раз на добу, а з платним тарифом FeedEdify щогодини.
 
-**Is it always right?** No. AI picks the products and sometimes makes a mistake. [How we measured it](docs/examples.md)
+**Чи завжди пошук правий?** Ні. Товари добирає ШІ, і часом він помиляється. [Як ми це міряли](docs/examples.md)
 
-**Do you keep what buyers type?** No. The words are sent to an AI provider to get the answer and are not stored.
+**Чи зберігаєте ви те, що пишуть покупці?** Ні. Слова передаються постачальнику ШІ, щоб отримати відповідь, і не зберігаються.
 
 ---
 
-### For developers
+### Для розробників
 
-The code is open under the [MIT license](LICENSE). You can [run it on your own server](docs/own-server.md): then the server and the AI are at your cost. See also [how it works](docs/how-it-works.md).
+Код відкритий, [ліцензія MIT](LICENSE). Його можна [запустити на власному сервері](docs/own-server.md) (англійською), тоді сервер і ШІ оплачуєте ви. Також є опис, [як усе влаштовано](docs/how-it-works.md) (англійською).

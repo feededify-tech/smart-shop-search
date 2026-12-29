@@ -9,7 +9,7 @@ The code is free, but running it is not. You will need to:
 5. have a product feed of the store in the Google / Meta format (XML, CSV or TSV);
 6. fit the panel to the store and watch that the service works.
 
-If this is more than you want to do, use the [free way with FeedEdify](../README.md).
+If this is more than you want to do, use the [free way with FeedEdify](../README.en.md).
 
 ## Try it on your computer first
 

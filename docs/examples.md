@@ -1,32 +1,38 @@
-# What it can find
+# Що вміє знаходити розумний пошук
 
-These are real answers of the running service, asked on 29 December 2026 in a Ukrainian store of cookie cutters, cake toppers and piping nozzles. The titles there are short, and many say nothing about what is in the photo.
+[English](examples.en.md) · [На головну](../README.md)
 
-| The buyer types | What is hard about it | What the search shows |
+Це справжні відповіді сервісу за 29 грудня 2026 року в українському магазині форм для пряників, топерів і кондитерських насадок. Назви товарів там короткі, і багато з них не пояснюють, що зображено на фото.
+
+| Покупець пише | У чому складність | Що показує пошук |
 |---|---|---|
-| `насадка для троянд` (nozzle for roses) | The products are called only "Насадка 8", "Насадка 10" | Nozzles, picked by what their photos show |
-| `топер лелека` (stork topper) | The product's title is just "Топер Топпер" | That one topper, with the stork in the photo |
-| `символ 2027 року` (symbol of the year 2027) | One has to know which animal it is | Sheep and goats |
-| `пряник для лікаря` (cookie for a doctor) | No title has the word "doctor" | Doctor Aibolit, nurses, a medical set, an ambulance |
-| `zkbyrf` | "ялинка" (fir tree) in the wrong keyboard layout | Fir trees |
-| `dbhe,rf ялинка` | One word in the wrong layout, one in the right one | Fir tree cutters |
-| `рсоянда` | Letters swapped in "троянда" (rose) | Roses |
-| `toper z dnem narodzhennya` | Ukrainian in Latin letters | "Happy birthday" toppers |
-| `вырубка для пряников лошадь` | A Russian query, Ukrainian products | Horse cutters |
-| `форма ялинка до 8 см` (up to 8 cm) | A size limit in plain words | Fir trees of 8 cm and smaller first |
-| `топер дешевше 60 грн` (cheaper than 60 UAH) | A price limit in plain words | Only toppers under 60 UAH |
-| `топер для футболіста` (topper for a footballer) | The store has none | Nothing under "exact"; footballer cutters as similar |
-| `холодильник` (fridge) | The store does not sell it | Nothing, instead of random products |
+| `насадка для троянд` | Товари називаються просто «Насадка 8», «Насадка 10» | Насадки, дібрані за тим, що видно на фото |
+| `топер лелека` | Назва товару лише «Топер Топпер» | Саме той топер, де на фото лелека |
+| `символ 2027 року` | Треба знати, яка це тварина | Овечки й кізочки |
+| `пряник для лікаря` | У жодній назві немає слова «лікар» | Айболить, медсестри, медичний набір, швидка допомога |
+| `zkbyrf` | «ялинка» в неправильній розкладці | Ялинки |
+| `dbhe,rf ялинка` | Одне слово в неправильній розкладці, друге в правильній | Вирубки-ялинки |
+| `рсоянда` | Переставлені літери у слові «троянда» | Троянди |
+| `toper z dnem narodzhennya` | Українська латинкою | Топери «З днем народження» |
+| `вырубка для пряников лошадь` | Запит російською, товари українською | Вирубки з конячками |
+| `форма ялинка до 8 см` | Обмеження розміру звичайними словами | Спершу ялинки до 8 см |
+| `топер дешевше 60 грн` | Обмеження ціни звичайними словами | Лише топери, дешевші за 60 грн |
+| `топер для футболіста` | Такого в магазині немає | Серед точних нічого, серед схожих вирубки з футболістами |
+| `холодильник` | Магазин цього не продає | Нічого, замість випадкових товарів |
 
-The service answered these in 0.4 to 0.7 seconds. While the buyer types, products found by words are already on the screen.
+Відповідь надходила за 0,4–0,7 секунди. Поки покупець пише, на екрані вже є товари, знайдені за словами.
 
-**Against an ordinary search.** We took 22 phrases that people type into Google in this niche. The store's own search had a right product among the first eight for 10 of them, an early version of this one for 20. In a later and harder test of 83 queries, about 80 % of the products it should have found were among the exact or similar ones. It does make mistakes: a model picks the products, and its choice can differ from time to time.
+## Порівняння зі звичайним пошуком
 
-**What else it does**
+Ми взяли 22 фрази, які люди пишуть у Google в цій ніші. Власний пошук магазину показав правильний товар серед перших восьми для 10 фраз, рання версія розумного пошуку для 20.
 
-- **Sees the photos.** A model describes each photo once, so a product is found by what is in the picture.
-- **Keeps exact and similar apart.** Similar products stand under their own heading.
-- **Never leaves a store without search.** When the service fails, is late, or prices were not confirmed for 36 hours, the store's own search comes back by itself.
-- **Keeps no queries.** What buyers type is not written to a database or a log. It is sent to the model provider to get an answer.
+У пізнішій і складнішій перевірці з 83 запитів серед точних або схожих товарів було близько 80 % тих, які пошук мав знайти. Він помиляється: товари добирає модель, і її вибір час від часу може відрізнятися.
 
-> **Languages.** The search is made for stores in **Ukrainian** with buyers who type in Ukrainian or Russian. This is so for both ways to use it. See [Another language](how-it-works.md#another-language).
+## Що ще він робить
+
+- **Бачить фото.** Модель один раз описує кожне фото, тому товар знаходиться за тим, що на ньому зображено.
+- **Не змішує точне зі схожим.** Схожі товари стоять під окремим заголовком.
+- **Не лишає магазин без пошуку.** Якщо сервіс дав збій, запізнився або ціни не підтверджувалися 36 годин, власний пошук магазину повертається сам.
+- **Не зберігає запитів.** Те, що пише покупець, не потрапляє ні в базу, ні в журнал. Запит передається постачальнику моделі, щоб отримати відповідь.
+
+> **Мови.** Пошук зроблено для магазинів **українською**, де покупці пишуть українською або російською. Це однаково для обох способів підключення. Як додати іншу мову: [Another language](how-it-works.md#another-language).
