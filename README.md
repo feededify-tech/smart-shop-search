@@ -29,10 +29,10 @@ claude mcp add --transport http feededify https://mcp.feededify.com/mcp
 
 In other agents, add the same address as a custom MCP connector. You sign in to FeedEdify in the browser.
 
-**2. Copy this prompt to the agent:**
+**2. Copy this prompt to the agent**, best in the folder with the code of your store, so that it can add the script line itself:
 
 ```text
-Prepare my online store for the free FeedEdify smart search, using the FeedEdify MCP tools.
+Connect the free FeedEdify smart search to my online store, using the FeedEdify MCP tools.
 
 My store: https://MY-STORE.com
 My product feed (Google or Meta format): https://MY-STORE.com/feed.xml
@@ -42,20 +42,25 @@ My product feed (Google or Meta format): https://MY-STORE.com/feed.xml
 2. Use projects_list. If there is no project for this store, create one with projects_create.
 3. Use catalogs_list. If this feed is not there yet, add it with catalogs_create and wait
    until catalogs_get says it has loaded. Do not change or delete anything that exists.
-4. Look at products_list and at my store. Check that the product links lead to the address
-   of my store. Write one phrase about what the store sells, and up to 20 groups of words
-   that my buyers use for the same thing.
-5. Write a message for me to send to info@feededify.com with the subject "Smart search":
-   the store's address, the project and catalog names and ids, the phrase and the words.
-   Show it to me; do not send it yourself.
-6. When FeedEdify answers with a script line, help me put it into every page of the store.
+4. Look at products_list and at my store. Write one phrase about what the store sells, and
+   up to 20 groups of words that my buyers use for the same thing. Show them to me, then
+   call shop_search_connect.
+5. Put the script line it returns into every page of the store, before </body>. If you
+   cannot edit the store, tell me exactly where to paste it. Wait until it is published,
+   then call shop_search_verify.
+6. Look at the store's header, search field, colours and languages, and set the panel with
+   shop_search_panel_set so that it looks like a part of the store.
+7. Call shop_search_get until the index is ready. Then give me the private link and wait:
+   I will try the search on a computer and on a phone. Change the panel if I ask.
+8. Only when I say yes, switch it on for buyers with shop_search_switch.
 
-Do not buy a plan and do not start anything paid. Never ask me for a password in the chat.
+After each step shop_search_get tells you what comes next. Do not buy a plan. Never ask me
+for a password in the chat.
 ```
 
-**3. Send the message.** FeedEdify builds the index, fits the panel to your store and answers with one script line. You see the panel through a private link first; buyers see it only after it is switched on.
+**3. Try it and say yes.** Buyers see nothing new until you switch the search on, and you can switch it off again at any time by asking the agent.
 
-Without a paid FeedEdify plan, products and prices are refreshed once a day; with a plan, every hour.
+There is one limit: 10,000 products in all stores of a FeedEdify project together. Without a paid FeedEdify plan, products and prices are refreshed once a day; with a plan, every hour.
 
 ## What it can find
 
