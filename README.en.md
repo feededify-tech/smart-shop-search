@@ -42,7 +42,9 @@ The search needs a server that answers the buyers. There are two ways, and the s
 
 | | FeedEdify server | Your own server |
 |---|---|---|
-| **Price** | Nothing | A server for $5 to $15 a month, plus the AI |
+| **Server** | Free | $5 to $15 a month |
+| **AI analyses 1,000 products** (once) | Free | Up to $0.10 |
+| **AI answers 1,000 search queries** | Free | $0.03 to $0.10 |
 | **Who sets it up** | Your AI agent | Your developer |
 | **Who watches it** | We | You |
 | **How many products** | Up to 10,000 in a project | As many as your server and budget take |
@@ -96,12 +98,6 @@ This way is for those who have a developer. You need:
 - a server with Docker, about 4 GB of memory, and a domain with https;
 - an [OpenRouter](https://openrouter.ai) key with money on the account: the AI works through it;
 - a product feed in the Google or Meta format.
-
-| What you pay for | About |
-|---|---|
-| Server | $5 to $15 a month |
-| AI for every 1,000 products, once | up to $0.10 |
-| AI for every 1,000 queries of buyers | $0.03 to $0.10 |
 
 For example, a store with 5,000 products and 30,000 queries a month pays for the AI up to $0.50 once and about $1 to $3 a month, plus the server. These are our measurements of December 2026; the providers' prices change.
 
