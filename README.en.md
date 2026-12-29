@@ -43,7 +43,7 @@ The search needs a server that answers the buyers. There are two ways, and the s
 | | FeedEdify server | Your own server |
 |---|---|---|
 | **Price** | Nothing | A server for $5 to $15 a month, plus the AI |
-| **Who sets it up** | Your AI agent and we | Your developer |
+| **Who sets it up** | Your AI agent | Your developer |
 | **Who watches it** | We | You |
 | **How many products** | Up to 10,000 in a project | As many as your server and budget take |
 | **Price updates** | Once a day, every hour with a paid plan | As often as you like, from 5 minutes |
