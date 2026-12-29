@@ -1,17 +1,96 @@
 # Smart shop search
 
-A smart search panel for any online store. It is added with one script line, takes over the store's own search field, and shows products while the buyer types.
+A smart search panel for any online store. It is added with one script line, takes over the store's own search field, and finds what the buyer meant, not only what they typed.
 
-- **Finds what the buyer meant.** Typos, word forms, a wrong keyboard layout (`zkbyrf` → `ялинка`), transliteration, synonyms, Russian words for Ukrainian products.
-- **Sees the photos.** A model describes each product's photo once, so a product is found by what is on the picture and not only by its title.
-- **Understands limits.** "up to 50 UAH", "at least 10 cm" and an article number are read by plain rules, without a model.
-- **An AI picks the answer.** Instant results come from words alone; then a fast language model picks the exact and the similar products out of 40 candidates.
+## Two ways to use it
+
+The script on your pages needs a server that answers it. You can use ours or run your own.
+
+| | **Hosted by FeedEdify** (recommended) | Your own server |
+|---|---|---|
+| Price | **Free** | A server every month, plus AI tokens |
+| Server, https, databases | Ours | You rent, install, update and back them up |
+| AI key | Not needed, we pay for the tokens | Your OpenRouter key and balance |
+| Setup | Copy one prompt to your AI agent | [Six steps](#run-it-on-your-own-server) by a developer |
+| Failures | We watch the service | You watch it |
+| Choose it when | You want the search to work in your store | You need the code or the data on your side |
+
+**For most stores the hosted way is the better one:** the same search, with nothing to rent, install or pay for.
+
+## Free, hosted by FeedEdify
+
+[FeedEdify](https://feededify.com) already runs this search. You pay neither for the server nor for the tokens.
+
+**1. Connect the FeedEdify MCP server to your AI agent.** The address is `https://mcp.feededify.com/mcp`. In Claude Code:
+
+```sh
+claude mcp add --transport http feededify https://mcp.feededify.com/mcp
+```
+
+In other agents, add the same address as a custom MCP connector. You sign in to FeedEdify in the browser.
+
+**2. Copy this prompt to the agent:**
+
+```text
+Prepare my online store for the free FeedEdify smart search, using the FeedEdify MCP tools.
+
+My store: https://MY-STORE.com
+My product feed (Google or Meta format): https://MY-STORE.com/feed.xml
+
+1. Check with whoami that I am signed in. If the tools are missing, tell me how to
+   connect https://mcp.feededify.com/mcp.
+2. Use projects_list. If there is no project for this store, create one with projects_create.
+3. Use catalogs_list. If this feed is not there yet, add it with catalogs_create and wait
+   until catalogs_get says it has loaded. Do not change or delete anything that exists.
+4. Look at products_list and at my store. Check that the product links lead to the address
+   of my store. Write one phrase about what the store sells, and up to 20 groups of words
+   that my buyers use for the same thing.
+5. Write a message for me to send to info@feededify.com with the subject "Smart search":
+   the store's address, the project and catalog names and ids, the phrase and the words.
+   Show it to me; do not send it yourself.
+6. When FeedEdify answers with a script line, help me put it into every page of the store.
+
+Do not buy a plan and do not start anything paid. Never ask me for a password in the chat.
+```
+
+**3. Send the message.** FeedEdify builds the index, fits the panel to your store and answers with one script line. You see the panel through a private link first; buyers see it only after it is switched on.
+
+Without a paid FeedEdify plan, products and prices are refreshed once a day; with a plan, every hour.
+
+## What it can find
+
+These are real answers of the running service, asked on 29 December 2026 in a Ukrainian store of cookie cutters, cake toppers and piping nozzles. The titles there are short, and many say nothing about what is in the photo.
+
+| The buyer types | What is hard about it | What the search shows |
+|---|---|---|
+| `насадка для троянд` (nozzle for roses) | The products are called only "Насадка 8", "Насадка 10" | Nozzles, picked by what their photos show |
+| `топер лелека` (stork topper) | The product's title is just "Топер Топпер" | That one topper, with the stork in the photo |
+| `символ 2027 року` (symbol of the year 2027) | One has to know which animal it is | Sheep and goats |
+| `пряник для лікаря` (cookie for a doctor) | No title has the word "doctor" | Doctor Aibolit, nurses, a medical set, an ambulance |
+| `zkbyrf` | "ялинка" (fir tree) in the wrong keyboard layout | Fir trees |
+| `dbhe,rf ялинка` | One word in the wrong layout, one in the right one | Fir tree cutters |
+| `рсоянда` | Letters swapped in "троянда" (rose) | Roses |
+| `toper z dnem narodzhennya` | Ukrainian in Latin letters | "Happy birthday" toppers |
+| `вырубка для пряников лошадь` | A Russian query, Ukrainian products | Horse cutters |
+| `форма ялинка до 8 см` (up to 8 cm) | A size limit in plain words | Fir trees of 8 cm and smaller first |
+| `топер дешевше 60 грн` (cheaper than 60 UAH) | A price limit in plain words | Only toppers under 60 UAH |
+| `топер для футболіста` (topper for a footballer) | The store has none | Nothing under "exact"; footballer cutters as similar |
+| `холодильник` (fridge) | The store does not sell it | Nothing, instead of random products |
+
+The service answered these in 0.4 to 0.7 seconds. While the buyer types, products found by words are already on the screen.
+
+**Against an ordinary search.** We took 22 phrases that people type into Google in this niche. The store's own search had a right product among the first eight for 10 of them, an early version of this one for 20. In a later and harder test of 83 queries, about 80 % of the products it should have found were among the exact or similar ones. It does make mistakes: a model picks the products, and its choice can differ from time to time.
+
+**What else it does**
+
+- **Sees the photos.** A model describes each photo once, so a product is found by what is in the picture.
+- **Keeps exact and similar apart.** Similar products stand under their own heading.
 - **Never leaves a store without search.** When the service fails, is late, or prices were not confirmed for 36 hours, the store's own search comes back by itself.
 - **Keeps no queries.** What buyers type is not written to a database or a log. It is sent to the model provider to get an answer.
 
-> **Languages.** The search is made for stores in **Ukrainian** with buyers who type in Ukrainian or Russian: the word rules, the prompts and the texts of the panel are in these languages. See [Another language](#another-language).
+> **Languages.** The search is made for stores in **Ukrainian** with buyers who type in Ukrainian or Russian. This is so for both ways to use it. See [Another language](#another-language).
 
-## Try it
+## Try the code on your computer
 
 You need Node.js 22.18 or newer and Docker.
 
@@ -23,9 +102,35 @@ npm run demo
 
 The demo opens a small shop on `http://localhost:8090` and prints a link with the smart search in it. Without a key a stand-in answers instead of the models: it shows how everything works, but knows no meaning. Put `OPENROUTER_API_KEY` into `.env` to try the real models on the 12 demo products.
 
-## Run it for a store
+## Run it on your own server
 
-You need a server with Docker, an address with https for the service, an [OpenRouter](https://openrouter.ai) key, and a product feed of the store in the Google / Meta format (XML, CSV or TSV).
+The code is free, but running it is not. You will need to:
+
+1. rent a server with Docker, about 4 GB of memory, and keep it updated;
+2. point a domain at it and set up https;
+3. run the two databases: SQLite (settings, tags) and Qdrant (the index). Docker Compose starts them, backups are yours;
+4. open an [OpenRouter](https://openrouter.ai) account, add money and create a key for the AI models;
+5. have a product feed of the store in the Google / Meta format (XML, CSV or TSV);
+6. fit the panel to the store and watch that the service works.
+
+If this is more than you want to do, use the [free hosted way](#free-hosted-by-feededify).
+
+### What it costs
+
+| | About |
+|---|---|
+| AI for every 1,000 products, once | **up to $0.10** |
+| AI for every 1,000 search queries | **$0.03 to $0.10** |
+| Server | $5 to $15 a month, depending on the provider |
+| Setup and care | your developer's time |
+
+For example, a store with 5,000 products and 30,000 queries a month pays up to $0.50 once and about $1 to $3 a month for AI, plus the server. With FeedEdify all of this is $0.
+
+The AI prices come from our own measurements in December 2026 with the models named in the code. They change with the providers' prices, the size of the photos and the length of the titles; fees for adding money to OpenRouter are not included. The higher price of queries is that of the spare model. The server price is a rough guide.
+
+A product is paid for again only when its title or photo changes. The same query on the same day is answered from memory for free. Limits in the code: 5 USD for the first index of a store and 0.20 USD for each later one (`src/builder.mjs`), and 3,000 paid searches a day per store (`limit`). Set a limit on your OpenRouter key as well.
+
+### Setup
 
 **1. Start the service**
 
@@ -83,10 +188,6 @@ Other commands: `off`, `link`, `limit`, `report`, `list`, `remove`. Run `src/cli
 
 `docker compose --profile vectors up -d` also starts a small service that turns queries into vectors on your server (bge-m3, about 600 MB to download, about 2 GB of memory). It answers sooner than OpenRouter, and OpenRouter stays as the spare.
 
-### What it costs
-
-Photos are described once per product, and again only when the title or the photo changes. A new smart query costs one short request to a model; the same query on the same day is answered from memory. Limits in the code: 5 USD for the first index of a store and 0.20 USD for each later one (`src/builder.mjs`), and 3 000 paid searches a day per store (`limit`). Set a limit on your OpenRouter key as well.
-
 ### Copies
 
 Everything that was paid for is in one SQLite file, `/data/search.db` in the volume `data`. The index in Qdrant is built from it again when it is lost.
@@ -124,4 +225,4 @@ npm test
 
 ## License
 
-[MIT](LICENSE). Made by [FeedEdify](https://feededify.com).
+[MIT](LICENSE): use it, change it and sell it for free. Made by [FeedEdify](https://feededify.com), which also [hosts it for free](#free-hosted-by-feededify).
