@@ -7,7 +7,7 @@ const vector = (text) => {
   return v.map((x) => x / size);
 };
 function chat({ messages: [, { content }] }) {
-  if (Array.isArray(content)) return content.filter((c) => c.type === "text").map((c) => `${c.text.replace(/\s*\(.*/, "")}`).join("\n");
+  if (Array.isArray(content)) return content.filter((c) => c.type === "text").map((c) => c.text.replace(/(?<=[^|\s])\s*\(.*/, "")).join("\n");
   const [first, ...lines] = content.split("\n");
   if (!first.startsWith("Запит: ")) return content.split("\n").map((w) => `${w}||`).join("\n");
   // The products that have the most words of the query; an equal word in brackets, "(вирубка = форма)", counts too.

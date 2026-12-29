@@ -62,7 +62,15 @@ You can start with FeedEdify and move to your own server later: the code is open
 
 This is the way with the FeedEdify server.
 
-You need an AI agent, such as Claude Code. Put in the address of your store, copy the text and send it to the agent.
+You need an AI agent, such as Claude Code.
+
+**1. Connect FeedEdify to the agent once.** The address of the MCP server is `https://mcp.feededify.com/mcp`. In Claude Code run the command, restart it, type `/mcp`, choose `feededify` and sign in in the browser:
+
+```sh
+claude mcp add --transport http --scope user feededify https://mcp.feededify.com/mcp
+```
+
+**2. Put in the address of your store, copy the text and send it to the agent.**
 
 ```text
 Set up the free FeedEdify smart search in my online store.
@@ -85,7 +93,7 @@ I am not a developer: do everything you can yourself and explain the rest in sim
 
 **What is left for you:**
 
-1. Sign in to FeedEdify when the agent asks.
+1. Connect FeedEdify to the agent and sign in.
 2. Paste one line into your store, if the agent has no access to it.
 3. Try the search by a private link and say "yes".
 

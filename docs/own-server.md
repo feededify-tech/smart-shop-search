@@ -64,7 +64,7 @@ Use exactly one proxy: limits per visitor read the last address of `X-Forwarded-
 docker compose run --rm build node src/cli.mjs connect stores/my-shop.json
 ```
 
-It prints the line to put into every page of the store. The index is built by itself within a minute or more, depending on the number of products; `list` shows when it is ready. While the store is off, the line changes nothing for buyers.
+It prints the line to put into every page of the store. The index is built by itself within a minute or more, depending on the number of products; `list` shows when it is ready, or why it is not. While the store is off, the line changes nothing for buyers.
 
 | Field | Meaning |
 |---|---|
@@ -77,7 +77,7 @@ It prints the line to put into every page of the store. The index is built by it
 | `phrases` | Pairs: what buyers type, what the products say |
 | `imageSize` | Only for stores on Horoshop: a smaller copy of the photos, for example `300x300l80mc0` |
 
-**3. Publish the panel.** Copy [`examples/config.json`](../examples/config.json), set the selectors of the store's search field, its header and the search button of its phone version, the colours and the categories.
+**3. Publish the panel.** Copy [`examples/config.json`](../examples/config.json), set the selectors of the store's search field, its header and, in `openers`, the button or icon that opens the search where the field is hidden (on a phone, in some stores on a computer too), the colours and the categories.
 
 ```sh
 docker compose run --rm build node src/cli.mjs publish my-shop-0001 stores/my-shop-config.json

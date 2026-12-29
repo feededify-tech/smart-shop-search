@@ -65,11 +65,21 @@ sharp.concurrency(1);
 export const smaller = (bytes) =>
   sharp(bytes, { limitInputPixels: 50_000_000 }).rotate().resize(SIDE, SIDE, { fit: "inside", withoutEnlargement: true }).flatten({ background: "#fff" }).jpeg({ quality: 82 }).toBuffer();
 
+/** Many shops answer 429 when a dozen photos are asked for at once, so a refused photo is asked for again a little later. */
+export async function getPhoto(url, later = [2000, 6000, 15_000]) {
+  for (let n = 0; ; n++) {
+    const r = await fetch(url, { signal: AbortSignal.timeout(15_000), redirect: "error" });
+    if (r.ok) return r;
+    if ((r.status !== 429 && r.status < 500) || n === later.length) throw new Error(`photo ${r.status}`);
+    await r.body?.cancel();
+    await new Promise((done) => setTimeout(done, later[n]));
+  }
+}
+
 async function readPhoto(url) {
   const found = await lookup(new URL(url).hostname, { all: true });
   if (!found.length || (!LOCAL && found.some((a) => PRIVATE.test(a.address)))) throw new Error("photo is not on the internet");
-  const r = await fetch(url, { signal: AbortSignal.timeout(15_000), redirect: "error" });
-  if (!r.ok) throw new Error(`photo ${r.status}`);
+  const r = await getPhoto(url);
   return `data:image/jpeg;base64,${(await smaller(Buffer.from(await r.arrayBuffer()))).toString("base64")}`;
 }
 
@@ -254,8 +264,9 @@ export async function buildIndex(store, load, last, d) {
   const keyed = items.map((it) => ({ it, key: tagKey(it) })), tags = await d.data.tags(keyed.map((x) => x.key)), missing = keyed.filter((x) => !tags.has(x.key));
   if (missing.length) await writeTags(store, missing, tags, d);
   const untagged = keyed.filter((x) => !tags.has(x.key)).length;
-  // Without tags a product is found by its title only. A first index waits for them; later prices matter more, and the next load goes on.
-  if (untagged > items.length * 0.02 && !last?.build) throw new Error(`${untagged} products have no tags; not publishing`);
+  // Without tags a product is found by its title only. A first index waits for them; later prices matter more, and the next load goes on. A few
+  // photos that cannot be read never hold a small store back: 2 % of 49 products is less than one.
+  if (untagged > Math.max(items.length * 0.02, Math.min(5, items.length * 0.1)) && !last?.build) throw new Error(`${untagged} products have no tags; not publishing`);
 
   const products = keyed.filter((x) => x.it.s).map(({ it: { s, ...it }, key }) => { const p = { ...it, i: photo(it.i, store.imageSize), g: tags.get(key) ?? "", ...(s === "out" ? { out: true } : {}) }; return { ...p, vk: hash(vectorText(p)) }; });
   const inStock = products.filter((p) => !p.out);

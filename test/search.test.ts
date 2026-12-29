@@ -5,7 +5,7 @@ import { describe, test } from "node:test";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { alerts } from "../src/alert.mjs";
-import { buildIndex, elsewhere, factsOf, photo, pointOf, readLexicon, readProducts, readTags, smaller, tagKey, toBytes } from "../src/build.mjs";
+import { getPhoto, buildIndex, elsewhere, factsOf, photo, pointOf, readLexicon, readProducts, readTags, smaller, tagKey, toBytes } from "../src/build.mjs";
 import { clean, look } from "../src/builder.mjs";
 import { checkConfig } from "../src/config.mjs";
 import { engine, PICK_MODELS, PROVIDERS, readPick } from "../src/engine.mjs";
@@ -401,6 +401,24 @@ describe("build", () => {
     expect(sent.map((x) => x.model)).toEqual(["deepseek/deepseek-v4.1-flash-1214"]);
     expect(sent[0].messages[1].content.filter((c: any) => c.type === "text").map((c: any) => c.text)).toEqual(["1|Форма Зірка", "2|Форма Кінь"]);
     expect(saved).toEqual([[tagKey({ t: row(1).title, i: row(1).image }), "зірка"], [tagKey({ t: row(2).title, i: row(2).image }), "кінь"]]);
+  });
+  test("one photo that cannot be read does not hold back a store of 20 products", async () => {
+    const w = world(), good = tagKey({ t: "Форма 1", i: "https://shop.test/1.jpg" });
+    w.rows = Array.from({ length: 20 }, (_, i) => row(0, "10", { product_id: String(i), title: `Форма ${i}`, link: `https://shop.test/${i}`, image: `https://shop.test/${i}.jpg` }));
+    for (const r of w.rows) w.tags.set(tagKey({ t: r.title, i: r.image }), "Новий Рік");
+    w.tags.delete(good);
+    expect((await w.run()).products).toBe(20);
+    for (const r of w.rows.slice(0, 3)) w.tags.delete(tagKey({ t: r.title, i: r.image }));
+    await expect(w.run()).rejects.toThrow("3 products have no tags");
+  });
+  test("a photo refused with 429 is asked for again, one that is gone is not", async () => {
+    const real = globalThis.fetch, answers = [429, 503, 200, 404]; let asked = 0;
+    globalThis.fetch = (async () => new Response("x", { status: answers[asked++] })) as any;
+    try {
+      expect((await getPhoto("https://shop.test/1.jpg", [1, 1])).status).toBe(200);
+      await expect(getPhoto("https://shop.test/2.jpg", [1, 1])).rejects.toThrow("photo 404");
+      expect(asked).toBe(4);
+    } finally { globalThis.fetch = real; }
   });
   test("the second model describes what the first one left out or failed on", async () => {
     const ask = async (first: () => Response) => {
