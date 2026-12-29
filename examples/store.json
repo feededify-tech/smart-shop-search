@@ -1,0 +1,9 @@
+{
+  "key": "my-shop-0001",
+  "origin": "https://shop.example.com",
+  "feed": "https://shop.example.com/google-feed.xml",
+  "everyMinutes": 60,
+  "about": "форм для пряників і печива та приладдя для кондитерів",
+  "synonyms": [["вирубка", "форма", "каттер"]],
+  "phrases": [["для крему", "насадка"]]
+}

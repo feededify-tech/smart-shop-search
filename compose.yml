@@ -1,0 +1,80 @@
+# The whole search on one server. `search` listens on this machine only: put a reverse proxy with https in front of it (README.md).
+x-app: &app
+  build: .
+  restart: unless-stopped
+  init: true
+  depends_on: { qdrant: { condition: service_healthy } }
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  pids_limit: 128
+  volumes: ["data:/data", "./stores:/app/stores:ro"]
+
+x-env: &env
+  PUBLIC_URL: ${PUBLIC_URL:?set it in .env}
+  SIGNING_KEY: ${SIGNING_KEY:?set it in .env}
+  OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:?set it in .env}
+  QDRANT_URL: http://qdrant:6333
+  QDRANT_API_KEY: ${QDRANT_API_KEY:?set it in .env}
+  TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+  TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-}
+
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.21.0
+    restart: unless-stopped
+    environment:
+      QDRANT__SERVICE__API_KEY: ${QDRANT_API_KEY:?set it in .env}
+      QDRANT__TELEMETRY_DISABLED: "true"
+    volumes: ["qdrant:/qdrant/storage"]
+    networks: [search]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    ulimits: { nofile: 65535 }
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/6333"]
+      interval: 30s
+      timeout: 3s
+      start_period: 60s
+      start_interval: 1s
+
+  search:
+    <<: *app
+    environment: { <<: *env, VECTORS_URL: "http://vectors:9100/" }
+    ports: ["127.0.0.1:${PORT:-8080}:8080"]
+    networks: [search, vectors]
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/healthz"]
+      interval: 30s
+      timeout: 3s
+      start_period: 20s
+      start_interval: 1s
+
+  build:
+    <<: *app
+    command: ["node", "src/builder.mjs"]
+    environment: { <<: *env, SEARCH_HEALTH_URL: "http://search:8080/healthz" }
+    networks: [search]
+
+  # Optional: the query's vector by a model of your own, faster than over the network. Started with `docker compose --profile vectors up -d`; needs
+  # about 2 GB of memory. Without it the service asks OpenRouter.
+  vectors:
+    profiles: [vectors]
+    build: ./vectors
+    restart: unless-stopped
+    init: true
+    # It reads what buyers type and needs nothing from outside, so it has no way out.
+    networks: [vectors]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 128
+
+volumes:
+  data:
+  qdrant:
+
+networks:
+  search:
+  vectors:
+    internal: true

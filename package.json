@@ -1,0 +1,18 @@
+{
+  "name": "smart-shop-search",
+  "version": "0.1.0",
+  "description": "Smart product search for online stores: live hints, typo tolerance, photo understanding and an AI that picks the right products. Added with one script line.",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "test": "node --test --test-reporter=spec test/*.test.ts",
+    "server": "node --env-file-if-exists=.env src/server.mjs",
+    "builder": "node --env-file-if-exists=.env src/builder.mjs",
+    "cli": "node --env-file-if-exists=.env src/cli.mjs",
+    "demo": "node examples/demo/shop.mjs"
+  },
+  "dependencies": { "sharp": "^0.35.5" },
+  "devDependencies": { "expect": "^30.0.0" }
+}

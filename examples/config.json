@@ -1,0 +1,14 @@
+{
+  "fields": ["header input[type=search]"],
+  "openers": [".mobile-search-button"],
+  "header": "header",
+  "width": 960,
+  "z": 101,
+  "currency": "грн",
+  "theme": { "ink": "#2c2c2c", "mute": "#636363", "line": "#ebebeb", "accent": "#ff971d", "soft": "#fff1de", "button": "#ffb35c", "radius": 4 },
+  "langs": { "uk": { "prefix": "" }, "ru": { "prefix": "/ru" } },
+  "popular": { "uk": ["ялинка", "зайчик"], "ru": ["ёлка", "зайчик"] },
+  "hits": ["1", "2", "3", "4"],
+  "categories": [{ "name": "Форми", "url": "/formy/", "title": { "uk": "Форми", "ru": "Формы" } }],
+  "empty": { "text": { "uk": "Напишіть нам, і ми допоможемо", "ru": "Напишите нам, и мы поможем" }, "buttons": [{ "text": { "uk": "Написати", "ru": "Написать" }, "url": "/contacts/" }] }
+}
