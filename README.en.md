@@ -2,7 +2,7 @@
 
 # Your buyers type it wrong. Your store finds it anyway.
 
-A smart search for online stores. It understands typos, the wrong keyboard layout and plain words, and it looks at the product photos too. **Free. Your AI agent prepares everything, we switch it on.**
+A smart search for online stores. It understands typos, the wrong keyboard layout and plain words, and it looks at the product photos too. **Free. Your AI agent sets it up for you.**
 
 ![The buyer types, the store shows the right products](docs/images/demo.gif)
 
@@ -37,23 +37,21 @@ I am not a developer: do everything you can yourself and explain the rest in sim
 - Use my FeedEdify project for this store or create one. Find my product feed (Google or
   Meta format) and add it as a catalog. If you cannot find it, tell me where to get it.
   Do not change or delete anything that is already there, and do not buy a plan.
-- When the catalog has loaded, look at my products and my store. Write one phrase about what
-  I sell and up to 20 groups of words that my buyers use for the same thing.
-- Write an email for me to send to info@feededify.com with the subject "Smart search": the
-  address of my store, the names and ids of the project and the catalog, the phrase and the
-  words. Show it to me; I will send it myself.
-- FeedEdify will answer with one line for my store. Then help me add it to every page, or
-  tell me exactly where to paste it.
+- Start with shop_search_get and do the step it names, one after another, to the end:
+  connect the store, add the script line to every page, check it, match the panel to the
+  look of my store. If you cannot edit the store, tell me exactly where to paste the line,
+  then ask me to open the store once.
+- Give me the private link and wait while I try the search on a computer and on a phone.
+- Switch it on for buyers only after I say yes.
 ```
 
 **What is left for you:**
 
 1. Sign in to FeedEdify when the agent asks.
-2. Send the email that the agent wrote. We build the search and fit it to the look of your store.
-3. Paste the one line from our answer into your store, if the agent has no access to it.
-4. Try the search by a private link and say "yes".
+2. Paste one line into your store, if the agent has no access to it.
+3. Try the search by a private link and say "yes".
 
-Buyers see nothing new before your "yes". To switch it off, just write to us.
+Buyers see nothing new before your "yes". To switch it off, just tell the agent.
 
 ## Questions
 
