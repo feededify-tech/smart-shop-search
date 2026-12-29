@@ -1,4 +1,4 @@
-// `npm run demo`: a small shop with a plain search of its own, and the smart search connected to it. Needs Qdrant on this computer (README.md).
+// `npm run demo`: a small shop with a plain search of its own, and the smart search connected to it. Needs Qdrant on this computer (docs/own-server.md).
 // With OPENROUTER_API_KEY in the environment or in .env the real models are asked (12 products, a fraction of a cent), otherwise a stand-in answers.
 import { spawn, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";

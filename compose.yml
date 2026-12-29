@@ -1,4 +1,4 @@
-# The whole search on one server. `search` listens on this machine only: put a reverse proxy with https in front of it (README.md).
+# The whole search on one server. `search` listens on this machine only: put a reverse proxy with https in front of it (docs/own-server.md).
 x-app: &app
   build: .
   restart: unless-stopped

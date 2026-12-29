@@ -1,4 +1,4 @@
-// The commands of a person: connect a store, publish its panel, switch the search on and off. See README.md.
+// The commands of a person: connect a store, publish its panel, switch the search on and off. See docs/own-server.md.
 import { readFileSync } from "node:fs";
 import { checkConfig } from "./config.mjs";
 import { database } from "./db.mjs";
