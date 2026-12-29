@@ -46,8 +46,8 @@ My product feed (Google or Meta format): https://MY-STORE.com/feed.xml
    up to 20 groups of words that my buyers use for the same thing. Show them to me, then
    call shop_search_connect.
 5. Put the script line it returns into every page of the store, before </body>. If you
-   cannot edit the store, tell me exactly where to paste it. Wait until it is published,
-   then call shop_search_verify.
+   cannot edit the store, tell me exactly where to paste it. When it is published, open
+   the store once in a browser, or ask me to, then call shop_search_verify.
 6. Look at the store's header, search field, colours and languages, and set the panel with
    shop_search_panel_set so that it looks like a part of the store.
 7. Call shop_search_get until the index is ready. Then give me the private link and wait:
