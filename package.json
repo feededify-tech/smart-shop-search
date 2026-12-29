@@ -1,6 +1,6 @@
 {
   "name": "smart-shop-search",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Smart product search for online stores: live hints, typo tolerance, photo understanding and an AI that picks the right products. Added with one script line.",
   "license": "MIT",
   "type": "module",

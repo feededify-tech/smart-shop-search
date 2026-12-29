@@ -1,0 +1,9 @@
+name: Ідея / Idea
+description: Чого бракує вашому магазину
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Чого бракує і навіщо це магазину? / What is missing, and why does a store need it?
+    validations: { required: true }

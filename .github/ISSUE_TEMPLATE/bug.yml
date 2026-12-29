@@ -1,0 +1,27 @@
+name: Пошук працює неправильно / The search is wrong
+description: Не те знайшов, не відкрився, помилка на власному сервері
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Пишіть українською або англійською. Не додавайте паролів, ключів і файлу `.env`. / Write in Ukrainian or English. Leave out passwords, keys and the `.env` file.
+  - type: dropdown
+    id: server
+    attributes:
+      label: Де працює пошук? / Where does it run?
+      options: [Сервер FeedEdify, Власний сервер / Own server, Демо на комп'ютері / Local demo]
+    validations: { required: true }
+  - type: input
+    id: query
+    attributes:
+      label: Що написали в пошуку? / What was typed?
+      placeholder: пряник для лікаря
+  - type: textarea
+    id: what
+    attributes:
+      label: Що сталося і чого ви чекали? / What happened, and what did you expect?
+    validations: { required: true }
+  - type: textarea
+    id: log
+    attributes:
+      label: Журнал або знімок екрана, якщо є / Log or screenshot, if any
