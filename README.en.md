@@ -10,9 +10,23 @@ A smart search for online stores. It understands typos, the wrong keyboard layou
 
 ## The same store, the same words
 
-![Three searches in a real store: the usual search and the smart one](docs/images/before-after.png)
+![The query zkbyrf: the usual search found nothing, the smart one found fir trees](docs/images/layout.en.webp)
 
-Real answers of a real store, 29 December 2026. [More examples](docs/examples.en.md)
+![“Cookie for a doctor”: the usual search showed random things, the smart one found the medical theme](docs/images/meaning.en.webp)
+
+![“Symbol of the year 2027”: the usual search showed lettering and emblems, the smart one found sheep and goats](docs/images/knowledge.en.webp)
+
+The first four products of real results in a real store, 29 December 2026. [More examples](docs/examples.en.md)
+
+## Try it yourself
+
+The smart search already works in the store **[3dforme.ua](https://3dforme.ua/)**. Open the site, click the search field and type, for example:
+
+- `zkbyrf` ("fir tree" in the wrong keyboard layout)
+- `пряник для лікаря` ("cookie for a doctor")
+- `топер дешевше 60 грн` ("topper cheaper than 60 UAH")
+
+Or anything in your own words, in Ukrainian or Russian, even with mistakes.
 
 ## What your store gets
 
